@@ -16,8 +16,9 @@ function state.setActive(value)
         SendNuiMessage('{"event": "visible", "state": true}')
     elseif wasActive then
         -- Hide before the scan loop wakes from its Wait, so the eye does not linger.
+        -- Focus stays with the loop exit / select callback. Clearing it here runs
+        -- after onSelect and steals the cursor from the menu that option just opened.
         SendNuiMessage('{"event": "visible", "state": false}')
-        state.setNuiFocus(false, false)
     end
 end
 
